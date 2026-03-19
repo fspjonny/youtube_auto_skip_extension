@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta name="author" content="Fábio S. Pedro">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Auto Skip</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="title-wrap">
+        <h1>YouTube Auto Skip</h1>
+        <p id="subtitle">Carregando status...</p>
+      </div>
+      <label class="switch">
+        <input id="enabled-toggle" type="checkbox" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="panel">
+      <div class="row"><span class="label">Status</span><span id="status-badge" class="badge badge-gray">...</span></div>
+      <div class="row"><span class="label">Página</span><span id="page-status">...</span></div>
+      <div class="row"><span class="label">Anúncio detectado</span><span id="ad-status">...</span></div>
+      <div class="row"><span class="label">Botão Pular</span><span id="skip-status">...</span></div>
+      <div class="row"><span class="label">Tentando clicar</span><span id="trying-status">...</span></div>
+      <div class="row"><span class="label">Cliques realizados</span><span id="click-count">0</span></div>
+      <div class="row"><span class="label">Último clique</span><span id="last-skip">---</span></div>
+      <div class="row"><span class="label">Último resultado</span><span id="last-result">---</span></div>
+      <div class="row multiline"><span class="label">Último alvo</span><span id="last-target">---</span></div>
+    </section>
+
+    <p id="autor">Fábio S. Pedro</p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

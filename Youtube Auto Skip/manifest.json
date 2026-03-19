@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Auto Skip",
+  "version": "8.0.0",
+  "author": "Fábio S. Pedro",
+  "description": "Tenta clicar automaticamente no botão 'Pular' dos anúncios do YouTube.",
+  "permissions": ["storage", "tabs", "debugger"],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "http://www.youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "YouTube Auto Skip",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-gray-16.png",
+      "32": "icons/icon-gray-32.png",
+      "48": "icons/icon-gray-48.png",
+      "128": "icons/icon-gray-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-red-16.png",
+    "32": "icons/icon-red-32.png",
+    "48": "icons/icon-red-48.png",
+    "128": "icons/icon-red-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "http://www.youtube.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

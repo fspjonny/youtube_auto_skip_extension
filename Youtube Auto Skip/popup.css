@@ -1,0 +1,104 @@
+:root {
+  color-scheme: dark;
+  --bg: #162a53;
+  --panel: #354b69;
+  --border: #182438;
+  --text: #ffffff;
+  --muted: #acacac;
+  --red: #eb1d1d;
+  --gray: #686e79;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  width: 280px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+.app { padding: 12px; }
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.title-wrap h1 { margin: 0 0 4px; font-size: 16px; }
+.title-wrap p { margin: 0; color: var(--muted); font-size: 12px; }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.089);
+}
+.row:last-child { border-bottom: 0; }
+.row.multiline { align-items: flex-start; }
+.label { color: var(--muted); min-width: 110px; }
+#last-target {
+  max-width: 220px;
+  text-align: right;
+  word-break: break-word;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: bold;
+}
+.badge-red {
+  background: rgba(220,38,38,.2);
+  color: #fecaca;
+  border: 1px solid rgba(220,38,38,.5);
+}
+.badge-gray {
+  background: rgba(107,114,128,.2);
+  color: #e5e7eb;
+  border: 1px solid rgba(107,114,128,.5);
+}
+.switch {
+  position: relative;
+  width: 54px;
+  height: 25px;
+  flex: 0 0 auto;
+}
+.switch input { display: none; }
+.slider {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  background: #4b5563;
+  border-radius: 999px;
+  transition: .2s ease;
+}
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 6px;
+  top: 4px;
+  background: rgb(255, 255, 255);
+  border-radius: 50%;
+  transition: .2s ease;
+}
+#autor {
+  margin-top: 5px;
+  font-size: 8px;
+  color: var(--gray);
+  text-align: right;
+}
+.switch input:checked + .slider { background: var(--red); }
+.switch input:checked + .slider::before { transform: translateX(24px); }
